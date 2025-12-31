@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Silvester-Broker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+      
+      body {
+        font-family: 'JetBrains Mono', monospace;
+        background-color: #0f172a;
+        color: #e2e8f0;
+        overflow: hidden; /* Prevent scrolling for app-like feel */
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
+        width: 100vw;
+        height: 100vh;
+      }
+      
+      /* Portrait Warning Overlay */
+      #portrait-warning {
+        position: fixed;
+        inset: 0;
+        background-color: #0f172a;
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+      }
+      
+      @media (orientation: portrait) {
+        #portrait-warning { display: flex !important; }
+        #root { display: none !important; }
+      }
+
+      /* Neon Glow Effects */
+      .glow-text {
+        text-shadow: 0 0 10px currentColor;
+      }
+      
+      .glow-box {
+        box-shadow: 0 0 15px currentColor;
+      }
+
+      /* Custom scrollbar hide */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- Portrait Warning -->
+    <div id="portrait-warning">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse">
+        <path d="M12 3a9 9 0 1 0 9 9"></path>
+        <path d="M12 3v18"></path>
+        <path d="m16 7-4-4-4 4"></path>
+        <path d="m8 17 4 4 4-4"></path>
+      </svg>
+      <h2 style="color: #ef4444; font-size: 1.5rem; font-weight: 800; margin-top: 1.5rem; text-transform: uppercase;">Bitte drehen!</h2>
+      <p style="color: #94a3b8; margin-top: 0.5rem; max-width: 300px;">
+        Silvester-Broker ist für das iPad Querformat optimiert.
+      </p>
+    </div>
+
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
